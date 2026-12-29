@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="teaGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2cfa4"/>
+      <stop offset="55%" stop-color="#d89d65"/>
+      <stop offset="100%" stop-color="#b97843"/>
+    </linearGradient>
+    <linearGradient id="strawGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6d5bf7"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+  </defs>
+  <!-- Straw -->
+  <path d="M35 23 L40 6 Q41 3.5 44 4.2 L45.5 4.7 Q48 5.5 47 8.2 L41.5 23 Z" fill="url(#strawGrad)" stroke="#2e233d" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Cup body -->
+  <path d="M16 24 L20.5 55 Q21.2 59 25 59 L39 59 Q42.8 59 43.5 55 L48 24 Z" fill="url(#teaGrad)" stroke="#3e2723" stroke-width="2.8" stroke-linejoin="round"/>
+  <!-- Milk foam layer -->
+  <path d="M16.8 26 Q22 30 27 26.5 Q32 30.5 37 26.5 Q42 30 47.2 26 L47.6 24 L16.4 24 Z" fill="#fff8ef"/>
+  <!-- Boba pearls -->
+  <circle cx="26" cy="52" r="3.6" fill="#2c1810"/>
+  <circle cx="34.5" cy="52.8" r="3.6" fill="#2c1810"/>
+  <circle cx="30" cy="46.2" r="3.3" fill="#2c1810"/>
+  <circle cx="39" cy="47.2" r="3.2" fill="#2c1810"/>
+  <circle cx="23.2" cy="45.8" r="2.8" fill="#2c1810"/>
+  <!-- Pearl highlights -->
+  <circle cx="25" cy="50.8" r="1" fill="#7c5b4a"/>
+  <circle cx="33.5" cy="51.6" r="1" fill="#7c5b4a"/>
+  <circle cx="29" cy="45" r="0.9" fill="#7c5b4a"/>
+  <circle cx="38" cy="46" r="0.9" fill="#7c5b4a"/>
+  <!-- Cup shine -->
+  <path d="M21 31 L23 41" stroke="#fff8ef" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+  <!-- Dome lid -->
+  <path d="M14 23 Q14 11 32 11 Q50 11 50 23 Z" fill="#ffffff" stroke="#3e2723" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- Lid rim -->
+  <rect x="11.5" y="21" width="41" height="5.5" rx="2.75" fill="#ffffff" stroke="#3e2723" stroke-width="2.5"/>
+  <!-- Cute face -->
+  <circle cx="27.5" cy="36.5" r="1.9" fill="#3e2723"/>
+  <circle cx="36.5" cy="36.5" r="1.9" fill="#3e2723"/>
+  <path d="M29.8 39.2 Q32 41.2 34.2 39.2" fill="none" stroke="#3e2723" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
