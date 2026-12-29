@@ -1,0 +1,179 @@
+{
+  "schemaVersion": "1.0",
+  "examId": "UIT_VX03_DIEUPHOIXE",
+  "title": "ĐỀ THI THỬ THỰC HÀNH — MÃ ĐỀ VX03",
+  "databaseName": "Quản lý điều phối xe & tài xế",
+  "durationMinutes": 60,
+  "forbidCTE": true,
+  "maxViolations": 3,
+  "descriptionHtml": "<p>Một công ty vận tải xây dựng CSDL <b>Quản lý điều phối xe & tài xế</b> gồm 4 lược đồ quan hệ sau:</p><p><b>PHONGBAN</b> (<span class=\"pk-u\">MAPB</span>, TENPB, TRUONGPHONG)<br/><span class=\"text-[var(--muted-foreground)]\">Mô tả: Lưu các phòng lái xe gồm mã phòng (MAPB), tên phòng (TENPB: Noi thanh, Ngoai thanh) và mã trưởng phòng (TRUONGPHONG tham chiếu TAIXE.MATX).</span></p><p><b>TAIXE</b> (<span class=\"pk-u\">MATX</span>, HOTEN, NGVL, MAPB)<br/><span class=\"text-[var(--muted-foreground)]\">Mô tả: Lưu thông tin tài xế gồm mã tài xế (MATX), họ tên (HOTEN), ngày vào làm (NGVL) và mã phòng ban trực thuộc (MAPB tham chiếu PHONGBAN.MAPB).</span></p><p><b>XE</b> (<span class=\"pk-u\">MAXE</span>, LOAIXE, SOCHONGOI, NAMSX)<br/><span class=\"text-[var(--muted-foreground)]\">Mô tả: Lưu thông tin xe gồm mã xe (MAXE), loại xe (LOAIXE: Toyota, Hyundai, Ford), số chỗ ngồi (SOCHONGOI) và năm sản xuất (NAMSX).</span></p><p><b>PHANCONG</b> (<span class=\"pk-u\">MAPC</span>, MATX, MAXE, NGDI, NGVE, NOIDEN)<br/><span class=\"text-[var(--muted-foreground)]\">Mô tả: Lưu lịch phân công lái xe gồm mã phân công (MAPC), mã tài xế (MATX), mã xe (MAXE), ngày đi (NGDI), ngày về (NGVE) và nơi đến (NOIDEN).</span></p>",
+  "schema": [
+    {
+      "name": "PHONGBAN",
+      "columns": [
+        { "name": "MAPB", "type": "CHAR(5)", "pk": true },
+        { "name": "TENPB", "type": "VARCHAR(30)" },
+        { "name": "TRUONGPHONG", "type": "CHAR(5)", "fk": "TAIXE.MATX" }
+      ],
+      "sampleRows": [
+        { "MAPB": "PB01", "TENPB": "Noi thanh", "TRUONGPHONG": "TX01" },
+        { "MAPB": "PB02", "TENPB": "Ngoai thanh", "TRUONGPHONG": "TX02" }
+      ]
+    },
+    {
+      "name": "TAIXE",
+      "columns": [
+        { "name": "MATX", "type": "CHAR(5)", "pk": true },
+        { "name": "HOTEN", "type": "VARCHAR(50)" },
+        { "name": "NGVL", "type": "SMALLDATETIME" },
+        { "name": "MAPB", "type": "CHAR(5)", "fk": "PHONGBAN.MAPB" }
+      ],
+      "sampleRows": [
+        { "MATX": "TX01", "HOTEN": "Nguyen Van Hung", "NGVL": "2020-01-10", "MAPB": "PB01" },
+        { "MATX": "TX02", "HOTEN": "Tran Hoang Nam", "NGVL": "2021-05-15", "MAPB": "PB02" },
+        { "MATX": "TX03", "HOTEN": "Le Minh Tri", "NGVL": "2022-03-01", "MAPB": "PB01" }
+      ]
+    },
+    {
+      "name": "XE",
+      "columns": [
+        { "name": "MAXE", "type": "CHAR(5)", "pk": true },
+        { "name": "LOAIXE", "type": "VARCHAR(20)" },
+        { "name": "SOCHONGOI", "type": "INT" },
+        { "name": "NAMSX", "type": "INT" }
+      ],
+      "sampleRows": [
+        { "MAXE": "X01", "LOAIXE": "Toyota", "SOCHONGOI": 4, "NAMSX": 2020 },
+        { "MAXE": "X02", "LOAIXE": "Toyota", "SOCHONGOI": 7, "NAMSX": 2022 },
+        { "MAXE": "X03", "LOAIXE": "Hyundai", "SOCHONGOI": 16, "NAMSX": 2021 }
+      ]
+    },
+    {
+      "name": "PHANCONG",
+      "columns": [
+        { "name": "MAPC", "type": "CHAR(5)", "pk": true },
+        { "name": "MATX", "type": "CHAR(5)", "fk": "TAIXE.MATX" },
+        { "name": "MAXE", "type": "CHAR(5)", "fk": "XE.MAXE" },
+        { "name": "NGDI", "type": "SMALLDATETIME" },
+        { "name": "NGVE", "type": "SMALLDATETIME" },
+        { "name": "NOIDEN", "type": "VARCHAR(40)" }
+      ],
+      "sampleRows": [
+        { "MAPC": "PC001", "MATX": "TX01", "MAXE": "X01", "NGDI": "2024-06-01", "NGVE": "2024-06-05", "NOIDEN": "Quan 1" },
+        { "MAPC": "PC002", "MATX": "TX01", "MAXE": "X02", "NGDI": "2024-06-10", "NGVE": "2024-06-12", "NOIDEN": "Quan 7" },
+        { "MAPC": "PC003", "MATX": "TX02", "MAXE": "X01", "NGDI": "2024-07-01", "NGVE": "2024-07-04", "NOIDEN": "Dong Nai" }
+      ]
+    }
+  ],
+  "setupSql": "CREATE TABLE PHONGBAN (MAPB CHAR(5) PRIMARY KEY, TENPB VARCHAR(30), TRUONGPHONG CHAR(5));\nCREATE TABLE TAIXE (MATX CHAR(5) PRIMARY KEY, HOTEN VARCHAR(50), NGVL SMALLDATETIME, MAPB CHAR(5));\nCREATE TABLE XE (MAXE CHAR(5) PRIMARY KEY, LOAIXE VARCHAR(20), SOCHONGOI INT, NAMSX INT);\nCREATE TABLE PHANCONG (MAPC CHAR(5) PRIMARY KEY, MATX CHAR(5) REFERENCES TAIXE(MATX), MAXE CHAR(5) REFERENCES XE(MAXE), NGDI SMALLDATETIME, NGVE SMALLDATETIME, NOIDEN VARCHAR(40));\nSET DATEFORMAT DMY;\nINSERT INTO PHONGBAN VALUES ('PB01', 'Noi thanh', NULL), ('PB02', 'Ngoai thanh', NULL);\nINSERT INTO TAIXE VALUES\n('TX01', 'Nguyen Van Hung', '10/01/2020', 'PB01'),\n('TX02', 'Tran Hoang Nam', '15/05/2021', 'PB02'),\n('TX03', 'Le Minh Tri', '01/03/2022', 'PB01');\nUPDATE PHONGBAN SET TRUONGPHONG = 'TX01' WHERE MAPB = 'PB01';\nUPDATE PHONGBAN SET TRUONGPHONG = 'TX02' WHERE MAPB = 'PB02';\nALTER TABLE TAIXE ADD CONSTRAINT FK_TX_PB FOREIGN KEY (MAPB) REFERENCES PHONGBAN(MAPB);\nALTER TABLE PHONGBAN ADD CONSTRAINT FK_PB_TX FOREIGN KEY (TRUONGPHONG) REFERENCES TAIXE(MATX);\nINSERT INTO XE VALUES\n('X01', 'Toyota', 4, 2020),\n('X02', 'Toyota', 7, 2022),\n('X03', 'Hyundai', 16, 2021);\nINSERT INTO PHANCONG VALUES\n('PC001', 'TX01', 'X01', '01/06/2024', '05/06/2024', 'Quan 1'),\n('PC002', 'TX01', 'X02', '10/06/2024', '12/06/2024', 'Quan 7'),\n('PC003', 'TX02', 'X01', '01/07/2024', '04/07/2024', 'Dong Nai'),\n('PC004', 'TX03', 'X03', '02/08/2024', '05/08/2024', 'Thu Duc'),\n('PC005', 'TX03', 'X01', '10/08/2024', '12/08/2024', 'Quan 3');",
+  "questions": [
+    {
+      "id": 1,
+      "title": "1. Tạo schema có khóa ngoại vòng (DDL)",
+      "type": "DDL",
+      "points": 2,
+      "useEmptyDb": true,
+      "prompt": "Tạo 04 table PHONGBAN, TAIXE, XE, PHANCONG cùng đầy đủ khóa chính và khóa ngoại (lưu ý khóa ngoại vòng giữa PHONGBAN.TRUONGPHONG và TAIXE.MAPB — tạo bảng trước rồi dùng ALTER TABLE thêm khóa ngoại sau).",
+      "starterCode": "-- Tạo 4 bảng và dùng ALTER TABLE thêm khóa ngoại vòng giữa PHONGBAN và TAIXE\n",
+      "solutionSql": "CREATE TABLE PHONGBAN (\n    MAPB CHAR(5),\n    TENPB VARCHAR(30),\n    TRUONGPHONG CHAR(5),\n    CONSTRAINT PK_PHONGBAN PRIMARY KEY (MAPB)\n);\n\nCREATE TABLE TAIXE (\n    MATX CHAR(5),\n    HOTEN VARCHAR(50),\n    NGVL SMALLDATETIME,\n    MAPB CHAR(5),\n    CONSTRAINT PK_TAIXE PRIMARY KEY (MATX)\n);\n\nALTER TABLE TAIXE ADD CONSTRAINT FK_TAIXE_PB FOREIGN KEY (MAPB) REFERENCES PHONGBAN(MAPB);\nALTER TABLE PHONGBAN ADD CONSTRAINT FK_PB_TRUONGPHONG FOREIGN KEY (TRUONGPHONG) REFERENCES TAIXE(MATX);\n\nCREATE TABLE XE (\n    MAXE CHAR(5),\n    LOAIXE VARCHAR(20),\n    SOCHONGOI INT,\n    NAMSX INT,\n    CONSTRAINT PK_XE PRIMARY KEY (MAXE)\n);\n\nCREATE TABLE PHANCONG (\n    MAPC CHAR(5),\n    MATX CHAR(5),\n    MAXE CHAR(5),\n    NGDI SMALLDATETIME,\n    NGVE SMALLDATETIME,\n    NOIDEN VARCHAR(40),\n    CONSTRAINT PK_PHANCONG PRIMARY KEY (MAPC),\n    CONSTRAINT FK_PC_TX FOREIGN KEY (MATX) REFERENCES TAIXE(MATX),\n    CONSTRAINT FK_PC_XE FOREIGN KEY (MAXE) REFERENCES XE(MAXE)\n);",
+      "ddlCheck": {
+        "requiredTables": [
+          { "name": "PHONGBAN", "columns": ["MAPB", "TENPB", "TRUONGPHONG"], "pk": ["MAPB"], "fks": [{ "columns": ["TRUONGPHONG"], "refTable": "TAIXE" }] },
+          { "name": "TAIXE", "columns": ["MATX", "HOTEN", "NGVL", "MAPB"], "pk": ["MATX"], "fks": [{ "columns": ["MAPB"], "refTable": "PHONGBAN" }] },
+          { "name": "XE", "columns": ["MAXE", "LOAIXE", "SOCHONGOI", "NAMSX"], "pk": ["MAXE"], "fks": [] },
+          { "name": "PHANCONG", "columns": ["MAPC", "MATX", "MAXE", "NGDI", "NGVE", "NOIDEN"], "pk": ["MAPC"], "fks": [{ "columns": ["MATX"], "refTable": "TAIXE" }, { "columns": ["MAXE"], "refTable": "XE" }] }
+        ],
+        "verifySql": [
+          { "label": "Chèn dữ liệu hợp lệ qua khóa ngoại vòng", "sql": "SET DATEFORMAT DMY; INSERT INTO PHONGBAN VALUES ('PB01','Noi thanh',NULL); INSERT INTO TAIXE VALUES ('TX01','Hung','10/01/2020','PB01'); UPDATE PHONGBAN SET TRUONGPHONG = 'TX01' WHERE MAPB = 'PB01';", "expect": "PASS" },
+          { "label": "Chặn cập nhật TRUONGPHONG không tồn tại", "sql": "UPDATE PHONGBAN SET TRUONGPHONG = 'TX99' WHERE MAPB = 'PB01';", "expect": "FAIL" }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "title": "2. RBTV loại xe và năm sản xuất",
+      "type": "CONSTRAINT",
+      "points": 1,
+      "prompt": "Hiện thực ràng buộc toàn vẹn trên bảng XE: Loại xe (LOAIXE) chỉ nhận các giá trị 'Toyota', 'Hyundai', 'Ford' và năm sản xuất (NAMSX) phải từ năm 2010 trở về sau.",
+      "starterCode": "-- Dùng ALTER TABLE XE ADD CONSTRAINT ... CHECK (...)\n",
+      "solutionSql": "ALTER TABLE XE\nADD CONSTRAINT CK_XE_LOAI_NAM\nCHECK (LOAIXE IN ('Toyota', 'Hyundai', 'Ford') AND NAMSX >= 2010);",
+      "testCases": [
+        { "label": "Chặn LOAIXE = 'Mazda'", "sql": "INSERT INTO XE VALUES ('X90','Mazda',4,2022);", "expect": "FAIL" },
+        { "label": "Chặn NAMSX = 2008 (< 2010)", "sql": "INSERT INTO XE VALUES ('X91','Toyota',4,2008);", "expect": "FAIL" },
+        { "label": "Cho phép Ford sản xuất năm 2010", "sql": "INSERT INTO XE VALUES ('X92','Ford',7,2010);", "expect": "PASS" }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "3. Trigger không trùng lịch tài xế (Overlap)",
+      "type": "TRIGGER",
+      "points": 2,
+      "prompt": "Hiện thực ràng buộc toàn vẹn: Tại một thời điểm, một tài xế (MATX) chỉ có thể nhận một phân công duy nhất (không được trùng khoảng thời gian [NGDI, NGVE]).",
+      "starterCode": "-- Gợi ý: tự JOIN inserted với PHANCONG cùng MATX, khác MAPC và giao nhau khoảng ngày\n",
+      "solutionSql": "CREATE TRIGGER TRG_PHANCONG_TRUNGLICH\nON PHANCONG\nAFTER INSERT, UPDATE\nAS\nBEGIN\n    IF EXISTS (\n        SELECT 1\n        FROM inserted I\n        JOIN PHANCONG PC ON I.MATX = PC.MATX\n        WHERE I.MAPC <> PC.MAPC\n          AND I.NGDI <= PC.NGVE\n          AND I.NGVE >= PC.NGDI\n    )\n        ROLLBACK TRANSACTION;\nEND;\nGO",
+      "testCases": [
+        { "label": "Chặn phân công TX01 từ 03/06 đến 07/06/2024 (trùng PC001: 01/06–05/06)", "sql": "SET DATEFORMAT DMY; INSERT INTO PHANCONG VALUES ('PC090','TX01','X03','03/06/2024','07/06/2024','Quan 5');", "expect": "FAIL" },
+        { "label": "Chặn phân công TX01 trùng đúng ngày biên 05/06/2024", "sql": "SET DATEFORMAT DMY; INSERT INTO PHANCONG VALUES ('PC091','TX01','X03','05/06/2024','08/06/2024','Quan 5');", "expect": "FAIL" },
+        { "label": "Cho phép phân công TX01 từ 06/06 đến 09/06/2024 (không trùng)", "sql": "SET DATEFORMAT DMY; INSERT INTO PHANCONG VALUES ('PC092','TX01','X03','06/06/2024','09/06/2024','Quan 5');", "expect": "PASS" }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "4. Trigger phòng Ngoại thành chỉ lái Toyota",
+      "type": "TRIGGER",
+      "points": 1,
+      "prompt": "Hiện thực ràng buộc toàn vẹn: Tài xế thuộc phòng ban có tên 'Ngoai thanh' chỉ được phân công lái xe loại 'Toyota'.",
+      "starterCode": "-- Kiểm tra trên PHANCONG (AFTER INSERT, UPDATE), TAIXE (AFTER UPDATE), XE (AFTER UPDATE)\n",
+      "solutionSql": "CREATE TRIGGER TRG_PC_NGOAITHANH\nON PHANCONG\nAFTER INSERT, UPDATE\nAS\nBEGIN\n    IF EXISTS (\n        SELECT 1\n        FROM inserted I\n        JOIN TAIXE TX ON I.MATX = TX.MATX\n        JOIN PHONGBAN PB ON TX.MAPB = PB.MAPB\n        JOIN XE X ON I.MAXE = X.MAXE\n        WHERE PB.TENPB = 'Ngoai thanh' AND X.LOAIXE <> 'Toyota'\n    )\n        ROLLBACK TRANSACTION;\nEND;\nGO\n\nCREATE TRIGGER TRG_TX_NGOAITHANH\nON TAIXE\nAFTER UPDATE\nAS\nBEGIN\n    IF UPDATE(MAPB)\n    BEGIN\n        IF EXISTS (\n            SELECT 1\n            FROM inserted I\n            JOIN PHONGBAN PB ON I.MAPB = PB.MAPB\n            JOIN PHANCONG PC ON I.MATX = PC.MATX\n            JOIN XE X ON PC.MAXE = X.MAXE\n            WHERE PB.TENPB = 'Ngoai thanh' AND X.LOAIXE <> 'Toyota'\n        )\n            ROLLBACK TRANSACTION;\n    END\nEND;\nGO\n\nCREATE TRIGGER TRG_XE_NGOAITHANH\nON XE\nAFTER UPDATE\nAS\nBEGIN\n    IF UPDATE(LOAIXE)\n    BEGIN\n        IF EXISTS (\n            SELECT 1\n            FROM inserted I\n            JOIN PHANCONG PC ON I.MAXE = PC.MAXE\n            JOIN TAIXE TX ON PC.MATX = TX.MATX\n            JOIN PHONGBAN PB ON TX.MAPB = PB.MAPB\n            WHERE PB.TENPB = 'Ngoai thanh' AND I.LOAIXE <> 'Toyota'\n        )\n            ROLLBACK TRANSACTION;\n    END\nEND;\nGO",
+      "testCases": [
+        { "label": "Chặn phân công TX02 (Ngoai thanh) lái xe X03 (Hyundai)", "sql": "SET DATEFORMAT DMY; INSERT INTO PHANCONG VALUES ('PC095','TX02','X03','15/07/2024','17/07/2024','Binh Duong');", "expect": "FAIL" },
+        { "label": "Cho phép phân công TX02 (Ngoai thanh) lái xe X02 (Toyota)", "sql": "SET DATEFORMAT DMY; INSERT INTO PHANCONG VALUES ('PC096','TX02','X02','15/07/2024','17/07/2024','Binh Duong');", "expect": "PASS" },
+        { "label": "Chặn chuyển TX03 (đang có phân công xe Hyundai) sang phòng PB02 (Ngoai thanh)", "sql": "UPDATE TAIXE SET MAPB = 'PB02' WHERE MATX = 'TX03';", "expect": "FAIL" }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "5. Tài xế Nội thành lái Toyota 4 chỗ",
+      "type": "DQL",
+      "points": 1,
+      "prompt": "Tìm tài xế (MATX, HOTEN) thuộc phòng 'Noi thanh' được phân công lái xe loại 'Toyota' có số chỗ ngồi là 4, sắp xếp tăng dần theo MATX.",
+      "expectedColumns": ["MATX", "HOTEN"],
+      "orderSensitive": true,
+      "starterCode": "",
+      "solutionSql": "SELECT DISTINCT TX.MATX, TX.HOTEN\nFROM TAIXE TX\nJOIN PHONGBAN PB ON TX.MAPB = PB.MAPB\nJOIN PHANCONG PC ON TX.MATX = PC.MATX\nJOIN XE X ON PC.MAXE = X.MAXE\nWHERE PB.TENPB = 'Noi thanh'\n  AND X.LOAIXE = 'Toyota'\n  AND X.SOCHONGOI = 4\nORDER BY TX.MATX ASC;"
+    },
+    {
+      "id": 6,
+      "title": "6. Xe được phân công ít nhất 2024",
+      "type": "DQL",
+      "points": 1,
+      "prompt": "Tìm các xe (MAXE, LOAIXE) có số lượt được phân công ít nhất trong năm 2024 (tính trên các xe có phân công trong năm 2024, nếu bằng nhau lấy hết — không dùng CTE).",
+      "expectedColumns": ["MAXE", "LOAIXE"],
+      "orderSensitive": false,
+      "starterCode": "-- Gợi ý: HAVING COUNT(...) <= ALL (...) hoặc TOP 1 WITH TIES ... ORDER BY COUNT(...) ASC\n",
+      "solutionSql": "SELECT X.MAXE, X.LOAIXE\nFROM XE X\nJOIN PHANCONG PC ON X.MAXE = PC.MAXE\nWHERE YEAR(PC.NGDI) = 2024\nGROUP BY X.MAXE, X.LOAIXE\nHAVING COUNT(PC.MAPC) <= ALL (\n    SELECT COUNT(PC2.MAPC)\n    FROM PHANCONG PC2\n    WHERE YEAR(PC2.NGDI) = 2024\n    GROUP BY PC2.MAXE\n);"
+    },
+    {
+      "id": 7,
+      "title": "7. Xe chỉ phòng Nội thành lái",
+      "type": "DQL",
+      "points": 1,
+      "prompt": "Tìm các xe (MAXE, LOAIXE) chỉ được phân công cho tài xế phòng 'Noi thanh', không được phân công cho tài xế phòng 'Ngoai thanh'.",
+      "expectedColumns": ["MAXE", "LOAIXE"],
+      "orderSensitive": false,
+      "starterCode": "-- Gợi ý: dùng phép hiệu EXCEPT\n",
+      "solutionSql": "SELECT X.MAXE, X.LOAIXE\nFROM XE X\nJOIN PHANCONG PC ON X.MAXE = PC.MAXE\nJOIN TAIXE TX ON PC.MATX = TX.MATX\nJOIN PHONGBAN PB ON TX.MAPB = PB.MAPB\nWHERE PB.TENPB = 'Noi thanh'\n\nEXCEPT\n\nSELECT X.MAXE, X.LOAIXE\nFROM XE X\nJOIN PHANCONG PC ON X.MAXE = PC.MAXE\nJOIN TAIXE TX ON PC.MATX = TX.MATX\nJOIN PHONGBAN PB ON TX.MAPB = PB.MAPB\nWHERE PB.TENPB = 'Ngoai thanh';"
+    },
+    {
+      "id": 8,
+      "title": "8. Trưởng phòng lái tất cả xe Toyota",
+      "type": "DQL",
+      "points": 1,
+      "prompt": "Tìm tài xế (MATX, HOTEN) là trưởng phòng (PHONGBAN.TRUONGPHONG) đã được phân công lái tất cả các xe loại 'Toyota'.",
+      "expectedColumns": ["MATX", "HOTEN"],
+      "orderSensitive": false,
+      "starterCode": "-- Gợi ý: JOIN PHONGBAN ON TX.MATX = PB.TRUONGPHONG + NOT EXISTS lồng NOT EXISTS\n",
+      "solutionSql": "SELECT TX.MATX, TX.HOTEN\nFROM TAIXE TX\nJOIN PHONGBAN PB ON TX.MATX = PB.TRUONGPHONG\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM XE X\n    WHERE X.LOAIXE = 'Toyota'\n      AND NOT EXISTS (\n          SELECT 1\n          FROM PHANCONG PC\n          WHERE PC.MATX = TX.MATX\n            AND PC.MAXE = X.MAXE\n      )\n);"
+    }
+  ]
+}

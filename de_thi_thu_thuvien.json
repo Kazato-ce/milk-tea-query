@@ -1,0 +1,178 @@
+{
+  "schemaVersion": "1.0",
+  "examId": "UIT_TV02_THUVIEN",
+  "title": "ĐỀ THI THỬ THỰC HÀNH — MÃ ĐỀ TV02",
+  "databaseName": "Quản lý mượn trả sách thư viện",
+  "durationMinutes": 60,
+  "forbidCTE": true,
+  "maxViolations": 3,
+  "descriptionHtml": "<p>Thư viện trường đại học xây dựng CSDL <b>Quản lý mượn trả sách thư viện</b> gồm 4 lược đồ quan hệ sau:</p><p><b>DOCGIA</b> (<span class=\"pk-u\">MADG</span>, HOTEN, DIACHI, LOAIDG)<br/><span class=\"text-[var(--muted-foreground)]\">Mô tả: Lưu thông tin độc giả gồm mã độc giả duy nhất (MADG), họ tên (HOTEN), địa chỉ (DIACHI) và loại độc giả (LOAIDG: Sinh vien, Giang vien).</span></p><p><b>SACH</b> (<span class=\"pk-u\">MASACH</span>, TENSACH, THELOAI, GIA)<br/><span class=\"text-[var(--muted-foreground)]\">Mô tả: Lưu thông tin đầu sách gồm mã sách duy nhất (MASACH), tên sách (TENSACH), thể loại (THELOAI: Tin hoc, Kinh te, Van hoc) và giá bìa (GIA).</span></p><p><b>PHIEUMUON</b> (<span class=\"pk-u\">MAPM</span>, MADG, NGMUON, NGTRA)<br/><span class=\"text-[var(--muted-foreground)]\">Mô tả: Lưu thông tin phiếu mượn sách gồm mã phiếu mượn (MAPM), mã độc giả (MADG), ngày mượn (NGMUON) và ngày trả (NGTRA).</span></p><p><b>CTPM</b> (<span class=\"pk-u\">MAPM</span>, <span class=\"pk-u\">MASACH</span>, SOLUONG)<br/><span class=\"text-[var(--muted-foreground)]\">Mô tả: Chi tiết phiếu mượn ghi nhận từng cuốn sách và số lượng mượn (SOLUONG) trong mỗi phiếu mượn.</span></p>",
+  "schema": [
+    {
+      "name": "DOCGIA",
+      "columns": [
+        { "name": "MADG", "type": "CHAR(5)", "pk": true },
+        { "name": "HOTEN", "type": "VARCHAR(50)" },
+        { "name": "DIACHI", "type": "VARCHAR(50)" },
+        { "name": "LOAIDG", "type": "VARCHAR(20)" }
+      ],
+      "sampleRows": [
+        { "MADG": "DG01", "HOTEN": "Le Van An", "DIACHI": "TP.HCM", "LOAIDG": "Sinh vien" },
+        { "MADG": "DG02", "HOTEN": "Tran Thi Binh", "DIACHI": "Ha Noi", "LOAIDG": "Giang vien" },
+        { "MADG": "DG03", "HOTEN": "Pham Minh Chau", "DIACHI": "Da Nang", "LOAIDG": "Sinh vien" }
+      ]
+    },
+    {
+      "name": "SACH",
+      "columns": [
+        { "name": "MASACH", "type": "CHAR(5)", "pk": true },
+        { "name": "TENSACH", "type": "VARCHAR(60)" },
+        { "name": "THELOAI", "type": "VARCHAR(30)" },
+        { "name": "GIA", "type": "INT" }
+      ],
+      "sampleRows": [
+        { "MASACH": "S01", "TENSACH": "Co So Du Lieu", "THELOAI": "Tin hoc", "GIA": 120000 },
+        { "MASACH": "S02", "TENSACH": "Cau Truc Du Lieu", "THELOAI": "Tin hoc", "GIA": 150000 },
+        { "MASACH": "S03", "TENSACH": "Kinh Te Vi Mo", "THELOAI": "Kinh te", "GIA": 95000 }
+      ]
+    },
+    {
+      "name": "PHIEUMUON",
+      "columns": [
+        { "name": "MAPM", "type": "CHAR(5)", "pk": true },
+        { "name": "MADG", "type": "CHAR(5)", "fk": "DOCGIA.MADG" },
+        { "name": "NGMUON", "type": "SMALLDATETIME" },
+        { "name": "NGTRA", "type": "SMALLDATETIME" }
+      ],
+      "sampleRows": [
+        { "MAPM": "PM001", "MADG": "DG01", "NGMUON": "2024-03-05", "NGTRA": "2024-03-12" },
+        { "MAPM": "PM002", "MADG": "DG02", "NGMUON": "2024-03-10", "NGTRA": "2024-03-18" },
+        { "MAPM": "PM003", "MADG": "DG03", "NGMUON": "2024-05-20", "NGTRA": "2024-05-25" }
+      ]
+    },
+    {
+      "name": "CTPM",
+      "columns": [
+        { "name": "MAPM", "type": "CHAR(5)", "pk": true, "fk": "PHIEUMUON.MAPM" },
+        { "name": "MASACH", "type": "CHAR(5)", "pk": true, "fk": "SACH.MASACH" },
+        { "name": "SOLUONG", "type": "INT" }
+      ],
+      "sampleRows": [
+        { "MAPM": "PM001", "MASACH": "S01", "SOLUONG": 2 },
+        { "MAPM": "PM001", "MASACH": "S02", "SOLUONG": 2 },
+        { "MAPM": "PM002", "MASACH": "S01", "SOLUONG": 6 }
+      ]
+    }
+  ],
+  "setupSql": "CREATE TABLE DOCGIA (MADG CHAR(5) PRIMARY KEY, HOTEN VARCHAR(50), DIACHI VARCHAR(50), LOAIDG VARCHAR(20));\nCREATE TABLE SACH (MASACH CHAR(5) PRIMARY KEY, TENSACH VARCHAR(60), THELOAI VARCHAR(30), GIA INT);\nCREATE TABLE PHIEUMUON (MAPM CHAR(5) PRIMARY KEY, MADG CHAR(5) REFERENCES DOCGIA(MADG), NGMUON SMALLDATETIME, NGTRA SMALLDATETIME);\nCREATE TABLE CTPM (MAPM CHAR(5) REFERENCES PHIEUMUON(MAPM), MASACH CHAR(5) REFERENCES SACH(MASACH), SOLUONG INT, PRIMARY KEY (MAPM, MASACH));\nSET DATEFORMAT DMY;\nINSERT INTO DOCGIA VALUES\n('DG01', 'Le Van An', 'TP.HCM', 'Sinh vien'),\n('DG02', 'Tran Thi Binh', 'Ha Noi', 'Giang vien'),\n('DG03', 'Pham Minh Chau', 'Da Nang', 'Sinh vien');\nINSERT INTO SACH VALUES\n('S01', 'Co So Du Lieu', 'Tin hoc', 120000),\n('S02', 'Cau Truc Du Lieu', 'Tin hoc', 150000),\n('S03', 'Kinh Te Vi Mo', 'Kinh te', 95000),\n('S04', 'Nguyen Ly Ke Toan', 'Kinh te', 110000);\nINSERT INTO PHIEUMUON VALUES\n('PM001', 'DG01', '05/03/2024', '12/03/2024'),\n('PM002', 'DG02', '10/03/2024', '18/03/2024'),\n('PM003', 'DG03', '20/05/2024', '25/05/2024');\nINSERT INTO CTPM VALUES\n('PM001', 'S01', 2),\n('PM001', 'S02', 2),\n('PM002', 'S01', 6),\n('PM003', 'S03', 3),\n('PM003', 'S04', 1);",
+  "questions": [
+    {
+      "id": 1,
+      "title": "1. Tạo schema (DDL)",
+      "type": "DDL",
+      "points": 2,
+      "useEmptyDb": true,
+      "prompt": "Tạo 04 table DOCGIA, SACH, PHIEUMUON, CTPM cùng khóa chính và khóa ngoại tương ứng (xem chi tiết kiểu dữ liệu trong tab Lược đồ).",
+      "starterCode": "-- Tạo 4 bảng DOCGIA, SACH, PHIEUMUON, CTPM kèm PK và FK\n",
+      "solutionSql": "CREATE TABLE DOCGIA (\n    MADG CHAR(5),\n    HOTEN VARCHAR(50),\n    DIACHI VARCHAR(50),\n    LOAIDG VARCHAR(20),\n    CONSTRAINT PK_DOCGIA PRIMARY KEY (MADG)\n);\n\nCREATE TABLE SACH (\n    MASACH CHAR(5),\n    TENSACH VARCHAR(60),\n    THELOAI VARCHAR(30),\n    GIA INT,\n    CONSTRAINT PK_SACH PRIMARY KEY (MASACH)\n);\n\nCREATE TABLE PHIEUMUON (\n    MAPM CHAR(5),\n    MADG CHAR(5),\n    NGMUON SMALLDATETIME,\n    NGTRA SMALLDATETIME,\n    CONSTRAINT PK_PHIEUMUON PRIMARY KEY (MAPM),\n    CONSTRAINT FK_PM_DG FOREIGN KEY (MADG) REFERENCES DOCGIA(MADG)\n);\n\nCREATE TABLE CTPM (\n    MAPM CHAR(5),\n    MASACH CHAR(5),\n    SOLUONG INT,\n    CONSTRAINT PK_CTPM PRIMARY KEY (MAPM, MASACH),\n    CONSTRAINT FK_CTPM_PM FOREIGN KEY (MAPM) REFERENCES PHIEUMUON(MAPM),\n    CONSTRAINT FK_CTPM_SACH FOREIGN KEY (MASACH) REFERENCES SACH(MASACH)\n);",
+      "ddlCheck": {
+        "requiredTables": [
+          { "name": "DOCGIA", "columns": ["MADG", "HOTEN", "DIACHI", "LOAIDG"], "pk": ["MADG"], "fks": [] },
+          { "name": "SACH", "columns": ["MASACH", "TENSACH", "THELOAI", "GIA"], "pk": ["MASACH"], "fks": [] },
+          { "name": "PHIEUMUON", "columns": ["MAPM", "MADG", "NGMUON", "NGTRA"], "pk": ["MAPM"], "fks": [{ "columns": ["MADG"], "refTable": "DOCGIA" }] },
+          { "name": "CTPM", "columns": ["MAPM", "MASACH", "SOLUONG"], "pk": ["MAPM", "MASACH"], "fks": [{ "columns": ["MAPM"], "refTable": "PHIEUMUON" }, { "columns": ["MASACH"], "refTable": "SACH" }] }
+        ],
+        "verifySql": [
+          { "label": "Chèn dữ liệu hợp lệ vào 4 bảng", "sql": "SET DATEFORMAT DMY; INSERT INTO DOCGIA VALUES ('DG01','An','HCM','Sinh vien'); INSERT INTO SACH VALUES ('S01','CSDL','Tin hoc',120000); INSERT INTO PHIEUMUON VALUES ('PM001','DG01','05/03/2024','10/03/2024'); INSERT INTO CTPM VALUES ('PM001','S01',2);", "expect": "PASS" },
+          { "label": "Chặn khóa ngoại CTPM.MASACH sai", "sql": "INSERT INTO CTPM VALUES ('PM001','S99',1);", "expect": "FAIL" }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "title": "2. Nhập dữ liệu mẫu",
+      "type": "DML",
+      "points": 1,
+      "prompt": "Nhập đầy đủ dữ liệu mẫu hiển thị trong tab Lược đồ -> Dữ liệu mẫu cho 4 bảng: DOCGIA (3 dòng), SACH (3 dòng), PHIEUMUON (3 dòng), CTPM (3 dòng).",
+      "setupSqlOverride": "CREATE TABLE DOCGIA (MADG CHAR(5) PRIMARY KEY, HOTEN VARCHAR(50), DIACHI VARCHAR(50), LOAIDG VARCHAR(20));\nCREATE TABLE SACH (MASACH CHAR(5) PRIMARY KEY, TENSACH VARCHAR(60), THELOAI VARCHAR(30), GIA INT);\nCREATE TABLE PHIEUMUON (MAPM CHAR(5) PRIMARY KEY, MADG CHAR(5) REFERENCES DOCGIA(MADG), NGMUON SMALLDATETIME, NGTRA SMALLDATETIME);\nCREATE TABLE CTPM (MAPM CHAR(5) REFERENCES PHIEUMUON(MAPM), MASACH CHAR(5) REFERENCES SACH(MASACH), SOLUONG INT, PRIMARY KEY (MAPM, MASACH));",
+      "starterCode": "SET DATEFORMAT DMY;\n-- Nhập 3 dòng dữ liệu mẫu cho từng bảng\n",
+      "solutionSql": "SET DATEFORMAT DMY;\n\nINSERT INTO DOCGIA VALUES\n('DG01', 'Le Van An', 'TP.HCM', 'Sinh vien'),\n('DG02', 'Tran Thi Binh', 'Ha Noi', 'Giang vien'),\n('DG03', 'Pham Minh Chau', 'Da Nang', 'Sinh vien');\n\nINSERT INTO SACH VALUES\n('S01', 'Co So Du Lieu', 'Tin hoc', 120000),\n('S02', 'Cau Truc Du Lieu', 'Tin hoc', 150000),\n('S03', 'Kinh Te Vi Mo', 'Kinh te', 95000);\n\nINSERT INTO PHIEUMUON VALUES\n('PM001', 'DG01', '05/03/2024', '12/03/2024'),\n('PM002', 'DG02', '10/03/2024', '18/03/2024'),\n('PM003', 'DG03', '20/05/2024', '25/05/2024');\n\nINSERT INTO CTPM VALUES\n('PM001', 'S01', 2),\n('PM001', 'S02', 2),\n('PM002', 'S01', 6);",
+      "dmlCheck": {
+        "expectedRowCounts": { "DOCGIA": 3, "SACH": 3, "PHIEUMUON": 3, "CTPM": 3 }
+      }
+    },
+    {
+      "id": 3,
+      "title": "3. RBTV mượn tối đa 10 ngày",
+      "type": "CONSTRAINT",
+      "points": 1,
+      "prompt": "Hiện thực ràng buộc toàn vẹn: Mỗi lần mượn sách, ngày trả (NGTRA) phải lớn hơn hoặc bằng ngày mượn (NGMUON) và không được mượn quá 10 ngày.",
+      "starterCode": "-- Gợi ý: dùng DATEDIFF(DAY, NGMUON, NGTRA) trong CHECK\n",
+      "solutionSql": "ALTER TABLE PHIEUMUON\nADD CONSTRAINT CK_PM_10NGAY\nCHECK (NGTRA >= NGMUON AND DATEDIFF(DAY, NGMUON, NGTRA) <= 10);",
+      "testCases": [
+        { "label": "Chặn phiếu mượn 12 ngày (vượt quá 10 ngày)", "sql": "SET DATEFORMAT DMY; INSERT INTO PHIEUMUON VALUES ('PM090','DG01','01/06/2024','13/06/2024');", "expect": "FAIL" },
+        { "label": "Chặn phiếu có NGTRA < NGMUON", "sql": "SET DATEFORMAT DMY; INSERT INTO PHIEUMUON VALUES ('PM091','DG01','10/06/2024','08/06/2024');", "expect": "FAIL" },
+        { "label": "Cho phép phiếu mượn đúng 10 ngày", "sql": "SET DATEFORMAT DMY; INSERT INTO PHIEUMUON VALUES ('PM092','DG01','01/06/2024','11/06/2024');", "expect": "PASS" }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "4. Trigger Sinh viên mượn tối đa 5 cuốn/phiếu",
+      "type": "TRIGGER",
+      "points": 2,
+      "prompt": "Hiện thực ràng buộc toàn vẹn: Tổng số lượng sách mượn (SUM(SOLUONG)) trong một phiếu mượn của độc giả thuộc loại 'Sinh vien' không được vượt quá 5 cuốn. (Kiểm tra đầy đủ các bảng liên quan CTPM, PHIEUMUON, DOCGIA).",
+      "starterCode": "-- Lưu ý: Trigger tính SUM phải truy vấn từ bảng gốc CTPM lọc theo inserted!\n",
+      "solutionSql": "CREATE TRIGGER TRG_CTPM_SV_MAX5\nON CTPM\nAFTER INSERT, UPDATE\nAS\nBEGIN\n    IF EXISTS (\n        SELECT 1\n        FROM CTPM CT\n        JOIN PHIEUMUON PM ON CT.MAPM = PM.MAPM\n        JOIN DOCGIA DG ON PM.MADG = DG.MADG\n        WHERE CT.MAPM IN (SELECT MAPM FROM inserted)\n          AND DG.LOAIDG = 'Sinh vien'\n        GROUP BY CT.MAPM\n        HAVING SUM(CT.SOLUONG) > 5\n    )\n        ROLLBACK TRANSACTION;\nEND;\nGO\n\nCREATE TRIGGER TRG_PM_SV_MAX5\nON PHIEUMUON\nAFTER UPDATE\nAS\nBEGIN\n    IF UPDATE(MADG)\n    BEGIN\n        IF EXISTS (\n            SELECT 1\n            FROM inserted I\n            JOIN DOCGIA DG ON I.MADG = DG.MADG\n            JOIN CTPM CT ON I.MAPM = CT.MAPM\n            WHERE DG.LOAIDG = 'Sinh vien'\n            GROUP BY I.MAPM\n            HAVING SUM(CT.SOLUONG) > 5\n        )\n            ROLLBACK TRANSACTION;\n    END\nEND;\nGO\n\nCREATE TRIGGER TRG_DG_SV_MAX5\nON DOCGIA\nAFTER UPDATE\nAS\nBEGIN\n    IF UPDATE(LOAIDG)\n    BEGIN\n        IF EXISTS (\n            SELECT 1\n            FROM inserted I\n            JOIN PHIEUMUON PM ON I.MADG = PM.MADG\n            JOIN CTPM CT ON PM.MAPM = CT.MAPM\n            WHERE I.LOAIDG = 'Sinh vien'\n            GROUP BY PM.MAPM\n            HAVING SUM(CT.SOLUONG) > 5\n        )\n            ROLLBACK TRANSACTION;\n    END\nEND;\nGO",
+      "testCases": [
+        { "label": "Chặn thêm CTPM làm tổng PM001 (Sinh vien) lên 6 cuốn (>5)", "sql": "INSERT INTO CTPM VALUES ('PM001','S03',2);", "expect": "FAIL" },
+        { "label": "Cho phép thêm CTPM làm tổng PM001 (Sinh vien) đạt đúng 5 cuốn", "sql": "INSERT INTO CTPM VALUES ('PM001','S03',1);", "expect": "PASS" },
+        { "label": "Cho phép Giang vien (PM002) mượn thêm thành 9 cuốn", "sql": "INSERT INTO CTPM VALUES ('PM002','S02',3);", "expect": "PASS" },
+        { "label": "Chặn đổi LOAIDG của DG02 thành 'Sinh vien' (vì PM002 đang mượn 6 cuốn)", "sql": "UPDATE DOCGIA SET LOAIDG = 'Sinh vien' WHERE MADG = 'DG02';", "expect": "FAIL" }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "5. Phiếu mượn tháng 3/2024",
+      "type": "DQL",
+      "points": 1,
+      "prompt": "Tìm các phiếu mượn (MAPM, MADG, NGMUON, NGTRA) được lập trong tháng 3 năm 2024, sắp xếp tăng dần theo ngày mượn (NGMUON).",
+      "expectedColumns": ["MAPM", "MADG", "NGMUON", "NGTRA"],
+      "orderSensitive": true,
+      "starterCode": "",
+      "solutionSql": "SELECT MAPM, MADG, NGMUON, NGTRA\nFROM PHIEUMUON\nWHERE MONTH(NGMUON) = 3 AND YEAR(NGMUON) = 2024\nORDER BY NGMUON ASC;"
+    },
+    {
+      "id": 6,
+      "title": "6. Độc giả mượn nhiều đầu sách nhất",
+      "type": "DQL",
+      "points": 1,
+      "prompt": "Tìm độc giả (MADG, HOTEN) đã mượn nhiều đầu sách khác nhau nhất (nếu bằng nhau lấy hết, không dùng CTE).",
+      "expectedColumns": ["MADG", "HOTEN"],
+      "orderSensitive": false,
+      "starterCode": "-- Gợi ý: COUNT(DISTINCT CT.MASACH)\n",
+      "solutionSql": "SELECT DG.MADG, DG.HOTEN\nFROM DOCGIA DG\nJOIN PHIEUMUON PM ON DG.MADG = PM.MADG\nJOIN CTPM CT ON PM.MAPM = CT.MAPM\nGROUP BY DG.MADG, DG.HOTEN\nHAVING COUNT(DISTINCT CT.MASACH) >= ALL (\n    SELECT COUNT(DISTINCT CT2.MASACH)\n    FROM PHIEUMUON PM2\n    JOIN CTPM CT2 ON PM2.MAPM = CT2.MAPM\n    GROUP BY PM2.MADG\n);"
+    },
+    {
+      "id": 7,
+      "title": "7. Sách cả Sinh viên và Giảng viên đều mượn",
+      "type": "DQL",
+      "points": 1,
+      "prompt": "Tìm sách (MASACH, TENSACH) mà cả độc giả loại 'Sinh vien' và độc giả loại 'Giang vien' đều đã từng mượn.",
+      "expectedColumns": ["MASACH", "TENSACH"],
+      "orderSensitive": false,
+      "starterCode": "-- Gợi ý: dùng phép giao INTERSECT\n",
+      "solutionSql": "SELECT S.MASACH, S.TENSACH\nFROM SACH S\nJOIN CTPM CT ON S.MASACH = CT.MASACH\nJOIN PHIEUMUON PM ON CT.MAPM = PM.MAPM\nJOIN DOCGIA DG ON PM.MADG = DG.MADG\nWHERE DG.LOAIDG = 'Sinh vien'\n\nINTERSECT\n\nSELECT S.MASACH, S.TENSACH\nFROM SACH S\nJOIN CTPM CT ON S.MASACH = CT.MASACH\nJOIN PHIEUMUON PM ON CT.MAPM = PM.MAPM\nJOIN DOCGIA DG ON PM.MADG = DG.MADG\nWHERE DG.LOAIDG = 'Giang vien';"
+    },
+    {
+      "id": 8,
+      "title": "8. Trong mỗi thể loại, sách mượn nhiều nhất",
+      "type": "DQL",
+      "points": 1,
+      "prompt": "Trong mỗi thể loại sách (THELOAI), cho biết sách (THELOAI, MASACH, TENSACH) có tổng số lượng được mượn nhiều nhất. (Không dùng CTE).",
+      "expectedColumns": ["THELOAI", "MASACH", "TENSACH"],
+      "orderSensitive": false,
+      "starterCode": "-- Dạng 8.2: GROUP BY (THELOAI, MASACH, TENSACH) + HAVING SUM(...) >= ALL (subquery tương quan theo THELOAI)\n",
+      "solutionSql": "SELECT S1.THELOAI, S1.MASACH, S1.TENSACH\nFROM SACH S1\nJOIN CTPM CT1 ON S1.MASACH = CT1.MASACH\nGROUP BY S1.THELOAI, S1.MASACH, S1.TENSACH\nHAVING SUM(CT1.SOLUONG) >= ALL (\n    SELECT SUM(CT2.SOLUONG)\n    FROM SACH S2\n    JOIN CTPM CT2 ON S2.MASACH = CT2.MASACH\n    WHERE S2.THELOAI = S1.THELOAI\n    GROUP BY S2.MASACH\n);"
+    }
+  ]
+}

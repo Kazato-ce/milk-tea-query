@@ -1,0 +1,186 @@
+{
+  "schemaVersion": "1.0",
+  "examId": "UIT_KS01_KHACHSAN",
+  "title": "ĐỀ THI THỬ THỰC HÀNH — MÃ ĐỀ KS01",
+  "databaseName": "Quản lý đặt phòng khách sạn",
+  "durationMinutes": 60,
+  "forbidCTE": true,
+  "maxViolations": 3,
+  "descriptionHtml": "<p>Người quản trị một khách sạn muốn quản lý hoạt động đặt phòng của khách hàng, đã thiết kế CSDL <b>Quản lý đặt phòng khách sạn</b> gồm 4 lược đồ quan hệ sau:</p><p><b>KHACHHANG</b> (<span class=\"pk-u\">MAKH</span>, HOTEN, QUOCTICH, LOAIKH)<br/><span class=\"text-[var(--muted-foreground)]\">Mô tả: Lưu thông tin khách hàng gồm mã khách hàng duy nhất (MAKH), họ tên (HOTEN), quốc tịch (QUOCTICH) và loại khách hàng (LOAIKH: VIP, Thuong xuyen, Vang lai).</span></p><p><b>PHONG</b> (<span class=\"pk-u\">MAPHONG</span>, LOAIPHONG, SOGIUONG, GIA)<br/><span class=\"text-[var(--muted-foreground)]\">Mô tả: Lưu thông tin các phòng khách sạn gồm mã phòng duy nhất (MAPHONG), loại phòng (LOAIPHONG: Standard, Deluxe, Suite), số giường (SOGIUONG) và giá thuê theo đêm (GIA - VNĐ).</span></p><p><b>PHIEUDAT</b> (<span class=\"pk-u\">MAPD</span>, NGDAT, MAKH, GIAMGIA)<br/><span class=\"text-[var(--muted-foreground)]\">Mô tả: Lưu thông tin phiếu đặt phòng gồm mã phiếu đặt duy nhất (MAPD), ngày đặt (NGDAT), mã khách hàng (MAKH) và phần trăm giảm giá (GIAMGIA).</span></p><p><b>CTDP</b> (<span class=\"pk-u\">MAPD</span>, <span class=\"pk-u\">MAPHONG</span>, NGNHAN, NGTRA)<br/><span class=\"text-[var(--muted-foreground)]\">Mô tả: Lưu chi tiết đặt phòng gồm mã phiếu đặt (MAPD), mã phòng (MAPHONG), ngày nhận phòng (NGNHAN) và ngày trả phòng (NGTRA). Mỗi phiếu đặt có thể đặt một hoặc nhiều phòng.</span></p>",
+  "schema": [
+    {
+      "name": "KHACHHANG",
+      "columns": [
+        { "name": "MAKH", "type": "CHAR(5)", "pk": true },
+        { "name": "HOTEN", "type": "VARCHAR(50)" },
+        { "name": "QUOCTICH", "type": "VARCHAR(30)" },
+        { "name": "LOAIKH", "type": "VARCHAR(30)" }
+      ],
+      "sampleRows": [
+        { "MAKH": "KH01", "HOTEN": "Nguyen Minh Anh", "QUOCTICH": "Viet Nam", "LOAIKH": "VIP" },
+        { "MAKH": "KH02", "HOTEN": "Tran Quoc Bao", "QUOCTICH": "Viet Nam", "LOAIKH": "Thuong xuyen" },
+        { "MAKH": "KH03", "HOTEN": "John Smith", "QUOCTICH": "Anh", "LOAIKH": "Vang lai" }
+      ]
+    },
+    {
+      "name": "PHONG",
+      "columns": [
+        { "name": "MAPHONG", "type": "CHAR(5)", "pk": true },
+        { "name": "LOAIPHONG", "type": "VARCHAR(30)" },
+        { "name": "SOGIUONG", "type": "INT" },
+        { "name": "GIA", "type": "INT" }
+      ],
+      "sampleRows": [
+        { "MAPHONG": "P101", "LOAIPHONG": "Standard", "SOGIUONG": 1, "GIA": 700000 },
+        { "MAPHONG": "P201", "LOAIPHONG": "Deluxe", "SOGIUONG": 2, "GIA": 1200000 },
+        { "MAPHONG": "P301", "LOAIPHONG": "Suite", "SOGIUONG": 2, "GIA": 2000000 }
+      ]
+    },
+    {
+      "name": "PHIEUDAT",
+      "columns": [
+        { "name": "MAPD", "type": "CHAR(5)", "pk": true },
+        { "name": "NGDAT", "type": "SMALLDATETIME" },
+        { "name": "MAKH", "type": "CHAR(5)", "fk": "KHACHHANG.MAKH" },
+        { "name": "GIAMGIA", "type": "INT" }
+      ],
+      "sampleRows": [
+        { "MAPD": "PD001", "NGDAT": "2024-08-15", "MAKH": "KH01", "GIAMGIA": 20 },
+        { "MAPD": "PD002", "NGDAT": "2024-11-05", "MAKH": "KH03", "GIAMGIA": 5 },
+        { "MAPD": "PD003", "NGDAT": "2024-12-20", "MAKH": "KH02", "GIAMGIA": 10 }
+      ]
+    },
+    {
+      "name": "CTDP",
+      "columns": [
+        { "name": "MAPD", "type": "CHAR(5)", "pk": true, "fk": "PHIEUDAT.MAPD" },
+        { "name": "MAPHONG", "type": "CHAR(5)", "pk": true, "fk": "PHONG.MAPHONG" },
+        { "name": "NGNHAN", "type": "SMALLDATETIME" },
+        { "name": "NGTRA", "type": "SMALLDATETIME" }
+      ],
+      "sampleRows": [
+        { "MAPD": "PD001", "MAPHONG": "P201", "NGNHAN": "2024-08-16", "NGTRA": "2024-08-18" },
+        { "MAPD": "PD001", "MAPHONG": "P301", "NGNHAN": "2024-08-16", "NGTRA": "2024-08-19" },
+        { "MAPD": "PD002", "MAPHONG": "P201", "NGNHAN": "2024-11-06", "NGTRA": "2024-11-08" }
+      ]
+    }
+  ],
+  "setupSql": "CREATE TABLE KHACHHANG (MAKH CHAR(5) PRIMARY KEY, HOTEN VARCHAR(50), QUOCTICH VARCHAR(30), LOAIKH VARCHAR(30));\nCREATE TABLE PHONG (MAPHONG CHAR(5) PRIMARY KEY, LOAIPHONG VARCHAR(30), SOGIUONG INT, GIA INT);\nCREATE TABLE PHIEUDAT (MAPD CHAR(5) PRIMARY KEY, NGDAT SMALLDATETIME, MAKH CHAR(5) REFERENCES KHACHHANG(MAKH), GIAMGIA INT);\nCREATE TABLE CTDP (MAPD CHAR(5) REFERENCES PHIEUDAT(MAPD), MAPHONG CHAR(5) REFERENCES PHONG(MAPHONG), NGNHAN SMALLDATETIME, NGTRA SMALLDATETIME, PRIMARY KEY (MAPD, MAPHONG));\nSET DATEFORMAT DMY;\nINSERT INTO KHACHHANG VALUES\n('KH01', 'Nguyen Minh Anh', 'Viet Nam', 'VIP'),\n('KH02', 'Tran Quoc Bao', 'Viet Nam', 'Thuong xuyen'),\n('KH03', 'John Smith', 'Anh', 'Vang lai');\nINSERT INTO PHONG VALUES\n('P101', 'Standard', 1, 700000),\n('P201', 'Deluxe', 2, 1200000),\n('P301', 'Suite', 2, 2000000);\nINSERT INTO PHIEUDAT VALUES\n('PD001', '15/08/2024', 'KH01', 20),\n('PD002', '05/11/2024', 'KH03', 5),\n('PD003', '20/12/2024', 'KH02', 10);\nINSERT INTO CTDP VALUES\n('PD001', 'P201', '16/08/2024', '18/08/2024'),\n('PD001', 'P301', '16/08/2024', '19/08/2024'),\n('PD002', 'P201', '06/11/2024', '08/11/2024');",
+  "questions": [
+    {
+      "id": 1,
+      "title": "1. Tạo schema (DDL)",
+      "type": "DDL",
+      "points": 2,
+      "useEmptyDb": true,
+      "prompt": "Tạo 04 table của database: KHACHHANG, PHONG, PHIEUDAT, CTDP cùng khóa chính và khóa ngoại tương ứng (xem tên cột và kiểu dữ liệu trong tab Lược đồ).",
+      "starterCode": "-- Tạo 4 bảng KHACHHANG, PHONG, PHIEUDAT, CTDP kèm khóa chính và khóa ngoại\n",
+      "solutionSql": "CREATE TABLE KHACHHANG (\n    MAKH CHAR(5),\n    HOTEN VARCHAR(50),\n    QUOCTICH VARCHAR(30),\n    LOAIKH VARCHAR(30),\n    CONSTRAINT PK_KHACHHANG PRIMARY KEY (MAKH)\n);\n\nCREATE TABLE PHONG (\n    MAPHONG CHAR(5),\n    LOAIPHONG VARCHAR(30),\n    SOGIUONG INT,\n    GIA INT,\n    CONSTRAINT PK_PHONG PRIMARY KEY (MAPHONG)\n);\n\nCREATE TABLE PHIEUDAT (\n    MAPD CHAR(5),\n    NGDAT SMALLDATETIME,\n    MAKH CHAR(5),\n    GIAMGIA INT,\n    CONSTRAINT PK_PHIEUDAT PRIMARY KEY (MAPD),\n    CONSTRAINT FK_PHIEUDAT_KH FOREIGN KEY (MAKH) REFERENCES KHACHHANG(MAKH)\n);\n\nCREATE TABLE CTDP (\n    MAPD CHAR(5),\n    MAPHONG CHAR(5),\n    NGNHAN SMALLDATETIME,\n    NGTRA SMALLDATETIME,\n    CONSTRAINT PK_CTDP PRIMARY KEY (MAPD, MAPHONG),\n    CONSTRAINT FK_CTDP_PD FOREIGN KEY (MAPD) REFERENCES PHIEUDAT(MAPD),\n    CONSTRAINT FK_CTDP_PHONG FOREIGN KEY (MAPHONG) REFERENCES PHONG(MAPHONG)\n);",
+      "ddlCheck": {
+        "requiredTables": [
+          { "name": "KHACHHANG", "columns": ["MAKH", "HOTEN", "QUOCTICH", "LOAIKH"], "pk": ["MAKH"], "fks": [] },
+          { "name": "PHONG", "columns": ["MAPHONG", "LOAIPHONG", "SOGIUONG", "GIA"], "pk": ["MAPHONG"], "fks": [] },
+          { "name": "PHIEUDAT", "columns": ["MAPD", "NGDAT", "MAKH", "GIAMGIA"], "pk": ["MAPD"], "fks": [{ "columns": ["MAKH"], "refTable": "KHACHHANG" }] },
+          { "name": "CTDP", "columns": ["MAPD", "MAPHONG", "NGNHAN", "NGTRA"], "pk": ["MAPD", "MAPHONG"], "fks": [{ "columns": ["MAPD"], "refTable": "PHIEUDAT" }, { "columns": ["MAPHONG"], "refTable": "PHONG" }] }
+        ],
+        "verifySql": [
+          { "label": "Chèn dữ liệu hợp lệ vào 4 bảng", "sql": "SET DATEFORMAT DMY; INSERT INTO KHACHHANG VALUES ('KH01','A','Viet Nam','VIP'); INSERT INTO PHONG VALUES ('P101','Standard',1,700000); INSERT INTO PHIEUDAT VALUES ('PD001','15/08/2024','KH01',20); INSERT INTO CTDP VALUES ('PD001','P101','16/08/2024','18/08/2024');", "expect": "PASS" },
+          { "label": "Chặn khóa ngoại PHIEUDAT.MAKH không tồn tại", "sql": "SET DATEFORMAT DMY; INSERT INTO PHIEUDAT VALUES ('PD099','15/08/2024','KH99',10);", "expect": "FAIL" },
+          { "label": "Chặn khóa ngoại CTDP.MAPHONG không tồn tại", "sql": "SET DATEFORMAT DMY; INSERT INTO CTDP VALUES ('PD001','P999','16/08/2024','18/08/2024');", "expect": "FAIL" }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "title": "2. Nhập dữ liệu mẫu",
+      "type": "DML",
+      "points": 1,
+      "prompt": "Nhập đầy đủ dữ liệu cho 4 bảng KHACHHANG (3 dòng), PHONG (3 dòng), PHIEUDAT (3 dòng), CTDP (3 dòng) như thể hiện trong tab Lược đồ -> Dữ liệu mẫu.",
+      "setupSqlOverride": "CREATE TABLE KHACHHANG (MAKH CHAR(5) PRIMARY KEY, HOTEN VARCHAR(50), QUOCTICH VARCHAR(30), LOAIKH VARCHAR(30));\nCREATE TABLE PHONG (MAPHONG CHAR(5) PRIMARY KEY, LOAIPHONG VARCHAR(30), SOGIUONG INT, GIA INT);\nCREATE TABLE PHIEUDAT (MAPD CHAR(5) PRIMARY KEY, NGDAT SMALLDATETIME, MAKH CHAR(5) REFERENCES KHACHHANG(MAKH), GIAMGIA INT);\nCREATE TABLE CTDP (MAPD CHAR(5) REFERENCES PHIEUDAT(MAPD), MAPHONG CHAR(5) REFERENCES PHONG(MAPHONG), NGNHAN SMALLDATETIME, NGTRA SMALLDATETIME, PRIMARY KEY (MAPD, MAPHONG));",
+      "starterCode": "SET DATEFORMAT DMY;\n-- Nhập dữ liệu cho KHACHHANG, PHONG, PHIEUDAT, CTDP\n",
+      "solutionSql": "SET DATEFORMAT DMY;\n\nINSERT INTO KHACHHANG VALUES\n('KH01', 'Nguyen Minh Anh', 'Viet Nam', 'VIP'),\n('KH02', 'Tran Quoc Bao', 'Viet Nam', 'Thuong xuyen'),\n('KH03', 'John Smith', 'Anh', 'Vang lai');\n\nINSERT INTO PHONG VALUES\n('P101', 'Standard', 1, 700000),\n('P201', 'Deluxe', 2, 1200000),\n('P301', 'Suite', 2, 2000000);\n\nINSERT INTO PHIEUDAT VALUES\n('PD001', '15/08/2024', 'KH01', 20),\n('PD002', '05/11/2024', 'KH03', 5),\n('PD003', '20/12/2024', 'KH02', 10);\n\nINSERT INTO CTDP VALUES\n('PD001', 'P201', '16/08/2024', '18/08/2024'),\n('PD001', 'P301', '16/08/2024', '19/08/2024'),\n('PD002', 'P201', '06/11/2024', '08/11/2024');",
+      "dmlCheck": {
+        "expectedRowCounts": {
+          "KHACHHANG": 3,
+          "PHONG": 3,
+          "PHIEUDAT": 3,
+          "CTDP": 3
+        }
+      }
+    },
+    {
+      "id": 3,
+      "title": "3. RBTV giá phòng Suite > 1.500.000",
+      "type": "CONSTRAINT",
+      "points": 1,
+      "prompt": "Hiện thực ràng buộc toàn vẹn: Tất cả các phòng có loại là 'Suite' đều có giá (GIA) lớn hơn 1500000.",
+      "starterCode": "-- Hiện thực ràng buộc CHECK trên bảng PHONG\n",
+      "solutionSql": "ALTER TABLE PHONG\nADD CONSTRAINT CK_PHONG_SUITE_GIA\nCHECK (LOAIPHONG <> 'Suite' OR GIA > 1500000);",
+      "testCases": [
+        { "label": "Chặn thêm phòng Suite có giá = 1500000", "sql": "INSERT INTO PHONG VALUES ('P302','Suite',2,1500000);", "expect": "FAIL" },
+        { "label": "Chặn thêm phòng Suite có giá = 1200000", "sql": "INSERT INTO PHONG VALUES ('P303','Suite',2,1200000);", "expect": "FAIL" },
+        { "label": "Cho phép thêm phòng Suite có giá = 1800000", "sql": "INSERT INTO PHONG VALUES ('P304','Suite',2,1800000);", "expect": "PASS" },
+        { "label": "Cho phép phòng Deluxe có giá <= 1500000", "sql": "INSERT INTO PHONG VALUES ('P202','Deluxe',2,1100000);", "expect": "PASS" }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "4. Trigger giảm giá khách VIP >= 15%",
+      "type": "TRIGGER",
+      "points": 2,
+      "prompt": "Hiện thực ràng buộc toàn vẹn: Phiếu đặt của những khách hàng thuộc loại 'VIP' đều có phần trăm giảm giá (GIAMGIA) từ 15 trở lên. (Xử lý đầy đủ cả bảng Con PHIEUDAT và bảng Cha KHACHHANG).",
+      "starterCode": "-- Viết TRIGGER kiểm tra trên PHIEUDAT và KHACHHANG\n",
+      "solutionSql": "CREATE TRIGGER TRG_PHIEUDAT_VIP\nON PHIEUDAT\nAFTER INSERT, UPDATE\nAS\nBEGIN\n    IF EXISTS (\n        SELECT 1\n        FROM inserted I\n        JOIN KHACHHANG KH ON I.MAKH = KH.MAKH\n        WHERE KH.LOAIKH = 'VIP' AND I.GIAMGIA < 15\n    )\n        ROLLBACK TRANSACTION;\nEND;\nGO\n\nCREATE TRIGGER TRG_KHACHHANG_VIP\nON KHACHHANG\nAFTER UPDATE\nAS\nBEGIN\n    IF UPDATE(LOAIKH)\n    BEGIN\n        IF EXISTS (\n            SELECT 1\n            FROM inserted I\n            JOIN PHIEUDAT PD ON I.MAKH = PD.MAKH\n            WHERE I.LOAIKH = 'VIP' AND PD.GIAMGIA < 15\n        )\n            ROLLBACK TRANSACTION;\n    END\nEND;\nGO",
+      "testCases": [
+        { "label": "Chặn thêm phiếu đặt cho KH01 (VIP) với GIAMGIA = 10", "sql": "SET DATEFORMAT DMY; INSERT INTO PHIEUDAT VALUES ('PD090','25/12/2024','KH01',10);", "expect": "FAIL" },
+        { "label": "Cho phép thêm phiếu đặt cho KH01 (VIP) với GIAMGIA = 15", "sql": "SET DATEFORMAT DMY; INSERT INTO PHIEUDAT VALUES ('PD091','25/12/2024','KH01',15);", "expect": "PASS" },
+        { "label": "Chặn UPDATE GIAMGIA của phiếu PD001 (khách VIP) thành 12", "sql": "UPDATE PHIEUDAT SET GIAMGIA = 12 WHERE MAPD = 'PD001';", "expect": "FAIL" },
+        { "label": "Chặn UPDATE LOAIKH của KH02 thành 'VIP' (vì đang có PD003 giảm 10%)", "sql": "UPDATE KHACHHANG SET LOAIKH = 'VIP' WHERE MAKH = 'KH02';", "expect": "FAIL" }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "5. Phiếu đặt quý 4 năm 2024",
+      "type": "DQL",
+      "points": 1,
+      "prompt": "Tìm tất cả các phiếu đặt (MAPD, NGDAT, MAKH, GIAMGIA) có ngày đặt trong quý 4 năm 2024, sắp xếp kết quả giảm dần theo phần trăm giảm giá (GIAMGIA).",
+      "expectedColumns": ["MAPD", "NGDAT", "MAKH", "GIAMGIA"],
+      "orderSensitive": true,
+      "starterCode": "-- Viết câu truy vấn SELECT tại đây\n",
+      "solutionSql": "SELECT MAPD, NGDAT, MAKH, GIAMGIA\nFROM PHIEUDAT\nWHERE DATEPART(QUARTER, NGDAT) = 4 AND YEAR(NGDAT) = 2024\nORDER BY GIAMGIA DESC;"
+    },
+    {
+      "id": 6,
+      "title": "6. Phòng được đặt nhiều lượt nhất 2024",
+      "type": "DQL",
+      "points": 1,
+      "prompt": "Tìm phòng (MAPHONG, LOAIPHONG) được đặt nhiều lượt nhất trong năm 2024 (tính theo ngày đặt NGDAT trong PHIEUDAT). Không dùng CTE.",
+      "expectedColumns": ["MAPHONG", "LOAIPHONG"],
+      "orderSensitive": false,
+      "starterCode": "-- Gợi ý: GROUP BY + HAVING COUNT(...) >= ALL (...) hoặc TOP 1 WITH TIES\n",
+      "solutionSql": "SELECT P.MAPHONG, P.LOAIPHONG\nFROM PHONG P\nJOIN CTDP CT ON P.MAPHONG = CT.MAPHONG\nJOIN PHIEUDAT PD ON CT.MAPD = PD.MAPD\nWHERE YEAR(PD.NGDAT) = 2024\nGROUP BY P.MAPHONG, P.LOAIPHONG\nHAVING COUNT(CT.MAPD) >= ALL (\n    SELECT COUNT(CT2.MAPD)\n    FROM CTDP CT2\n    JOIN PHIEUDAT PD2 ON CT2.MAPD = PD2.MAPD\n    WHERE YEAR(PD2.NGDAT) = 2024\n    GROUP BY CT2.MAPHONG\n);"
+    },
+    {
+      "id": 7,
+      "title": "7. Phòng chỉ khách VIP đặt",
+      "type": "DQL",
+      "points": 1,
+      "prompt": "Tìm phòng (MAPHONG, LOAIPHONG) chỉ có khách hàng loại 'VIP' đặt, khách hàng loại 'Vang lai' không đặt.",
+      "expectedColumns": ["MAPHONG", "LOAIPHONG"],
+      "orderSensitive": false,
+      "starterCode": "-- Gợi ý: dùng phép hiệu EXCEPT\n",
+      "solutionSql": "SELECT P.MAPHONG, P.LOAIPHONG\nFROM PHONG P\nJOIN CTDP CT ON P.MAPHONG = CT.MAPHONG\nJOIN PHIEUDAT PD ON CT.MAPD = PD.MAPD\nJOIN KHACHHANG KH ON PD.MAKH = KH.MAKH\nWHERE KH.LOAIKH = 'VIP'\n\nEXCEPT\n\nSELECT P.MAPHONG, P.LOAIPHONG\nFROM PHONG P\nJOIN CTDP CT ON P.MAPHONG = CT.MAPHONG\nJOIN PHIEUDAT PD ON CT.MAPD = PD.MAPD\nJOIN KHACHHANG KH ON PD.MAKH = KH.MAKH\nWHERE KH.LOAIKH = 'Vang lai';"
+    },
+    {
+      "id": 8,
+      "title": "8. Khách đặt tất cả phòng giá > 1.000.000",
+      "type": "DQL",
+      "points": 1,
+      "prompt": "Tìm khách hàng (MAKH, HOTEN) đã từng đặt tất cả các phòng có giá trên 1000000 trong năm 2024.",
+      "expectedColumns": ["MAKH", "HOTEN"],
+      "orderSensitive": false,
+      "starterCode": "-- Gợi ý: phép chia bằng NOT EXISTS lồng NOT EXISTS\n",
+      "solutionSql": "SELECT KH.MAKH, KH.HOTEN\nFROM KHACHHANG KH\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM PHONG P\n    WHERE P.GIA > 1000000\n      AND NOT EXISTS (\n          SELECT 1\n          FROM PHIEUDAT PD\n          JOIN CTDP CT ON PD.MAPD = CT.MAPD\n          WHERE PD.MAKH = KH.MAKH\n            AND CT.MAPHONG = P.MAPHONG\n            AND YEAR(PD.NGDAT) = 2024\n      )\n);"
+    }
+  ]
+}
